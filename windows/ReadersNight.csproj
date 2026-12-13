@@ -14,7 +14,7 @@
     <RootNamespace>ReadersNight</RootNamespace>
     <ApplicationIcon>icons\app.ico</ApplicationIcon>
     <ApplicationManifest>app.manifest</ApplicationManifest>
-    <Version>1.1.0</Version>
+    <Version>1.1.1</Version>
     <Product>Reader's Night Filter</Product>
     <Company>Pierre Gallaz</Company>
     <Copyright>© 2026 Pierre Gallaz, MIT</Copyright>
