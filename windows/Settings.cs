@@ -28,11 +28,15 @@ namespace ReadersNight
             var s = new Settings();
             if (!File.Exists(FilePath)) return s;
             var d = new Dictionary<string, string>();
-            foreach (var line in File.ReadAllLines(FilePath))
+            try
             {
-                int eq = line.IndexOf('=');
-                if (eq > 0) d[line.Substring(0, eq).Trim()] = line.Substring(eq + 1).Trim();
+                foreach (var line in File.ReadAllLines(FilePath))
+                {
+                    int eq = line.IndexOf('=');
+                    if (eq > 0) d[line.Substring(0, eq).Trim()] = line.Substring(eq + 1).Trim();
+                }
             }
+            catch { return s; }
             s.Active = Bool(d, "active", s.Active);
             s.Gray = Bool(d, "gray", s.Gray);
             s.Notify = Bool(d, "notify", s.Notify);

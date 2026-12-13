@@ -286,7 +286,7 @@ enum Tables {
     static func displays() -> [CGDirectDisplayID] {
         var ids = [CGDirectDisplayID](repeating: 0, count: 16)
         var count: UInt32 = 0
-        guard CGGetOnlineDisplayList(16, &ids, &count) == .success else { return [] }
+        guard CGGetActiveDisplayList(16, &ids, &count) == .success else { return [] }
         return Array(ids.prefix(Int(count)))
     }
 
